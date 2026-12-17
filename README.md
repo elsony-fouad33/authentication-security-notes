@@ -1,112 +1,78 @@
-# 🔐 Authentication & Privacy in Network Security
+# Authentication & Privacy in Network Security
 
-![Cybersecurity](https://img.shields.io/badge/Domain-Cybersecurity-blue)
-![Network Security](https://img.shields.io/badge/Focus-Network%20Security-green)
-![Cryptography](https://img.shields.io/badge/Topic-Cryptography-orange)
-![Status](https://img.shields.io/badge/Status-Learning%20Project-purple)
+A structured cybersecurity study repository covering authentication schemes, privacy requirements, Public Key Infrastructure (PKI), digital certificates, SSL/TLS concepts, smart cards, Identity-Based Authentication, and Group Signatures.
 
-## 📌 About This Repository
+These notes were organized from handwritten lecture notes and expanded into a readable, GitHub-friendly reference. The goal is to connect the concepts, explain how each mechanism works, and highlight the security properties and trade-offs that matter to a cybersecurity student.
 
-This repository contains organized study notes on **Authentication and Privacy in Network Security**, prepared as part of my Cybersecurity studies.
+## Contents
 
-It covers fundamental authentication mechanisms, cryptographic concepts, digital certificates, and privacy-preserving techniques, with explanations, diagrams, and practical comparisons to make the concepts easier to understand.
+| Section | Topics |
+|---|---|
+| [01 — Security & Privacy Requirements](docs/01-security-privacy-requirements.md) | Privacy preservation, unlinkability, authentication, integrity, non-repudiation, traceability, attack resistance |
+| [02 — PKI & Digital Certificates](docs/02-pki-and-certificates.md) | Public/private keys, CA, RA, X.509, certificate lifecycle, CRL, PKI authentication flow |
+| [03 — SSL and Smart Cards](docs/03-ssl-and-smart-cards.md) | Legacy SSL 2.0/RSA handshake concept, session keys, smart-card architecture and benefits |
+| [04 — Identity-Based & Group Signature Authentication](docs/04-identity-and-group-signatures.md) | Trusted Authority, key escrow, group anonymity, group manager and traceability |
+| [Handwritten source notes](assets/handwritten-notes/) | Original notebook photos used to prepare this repository |
 
-## 📚 Topics Covered
+## Learning path
 
-### 1. Security & Privacy Requirements
-- Privacy Preservation
-- Unlinkability
-- Message Authentication
-- Message Integrity
-- Non-Repudiation
-- Traceability
-- Resistance to Common Attacks
+```mermaid
+flowchart TD
+    A[Security and Privacy Requirements] --> B[Authentication Mechanisms]
+    B --> C[PKI and Digital Certificates]
+    C --> D[Certificate Validation and Revocation]
+    D --> E[Secure Communication: SSL/TLS Concepts]
+    B --> F[Smart Cards]
+    B --> G[Identity-Based Authentication]
+    B --> H[Group Signature Authentication]
+    G --> I[Key Escrow Trade-off]
+    H --> J[Anonymity and Traceability]
+```
 
-### 2. Public Key Infrastructure (PKI)
-- Public Key and Private Key
-- Certificate Authority (CA)
-- Registration Authority (RA)
-- X.509 Digital Certificates
-- Certificate Signing Request (CSR)
-- Certificate Lifecycle
-- Certificate Revocation List (CRL)
-- PKI-Based Authentication
+## Core concepts at a glance
 
-### 3. SSL and Smart Cards
-- SSL Handshake Concept
-- RSA-Based Session Key Exchange
-- Symmetric Session Keys
-- Smart Card Architecture
-- Smart Card Authentication
-- Security Benefits of Smart Cards
+- **Authentication:** verifies who or what is communicating.
+- **Integrity:** detects unauthorized modification of data.
+- **Privacy:** limits exposure of identity and sensitive activity information.
+- **PKI:** uses certificates and trusted Certificate Authorities to bind identities to public keys.
+- **Identity-Based Authentication:** uses an identity as the basis for a public key, with a Trusted Authority generating private keys.
+- **Group Signatures:** allow a verifier to confirm that a signature came from a group member without normally revealing which member.
 
-### 4. Identity-Based Authentication
-- Trusted Authority (TA)
-- Master Public Key and Master Secret Key
-- Identity-Based Key Generation
-- Key Extraction
-- Key Escrow Problem
-- Advantages and Limitations
-
-### 5. Group Signature Authentication
-- Group Manager
-- Group Signing Key
-- Group Public Key
-- Member Authentication
-- Anonymity
-- Traceability and Signature Opening
-
-## 🗂️ Repository Structure
+## Repository structure
 
 ```text
-Authentication-Privacy-Network-Security/
-│
+authentication-security-notes/
 ├── README.md
-│
 ├── docs/
 │   ├── 01-security-privacy-requirements.md
 │   ├── 02-pki-and-certificates.md
 │   ├── 03-ssl-and-smart-cards.md
 │   └── 04-identity-and-group-signatures.md
-│
-└── assets/
-    └── handwritten-notes/
-        ├── notes-01.webp
-        ├── notes-02.webp
-        └── notes-03.webp
+├── assets/
+│   └── handwritten-notes/
+│       ├── notes-01.webp
+│       ├── notes-02.webp
+│       └── notes-03.webp
+└── .gitignore
 ```
 
-## 🔄 Authentication Mechanisms Comparison
+## Important clarification
 
-| Mechanism | Main Concept | Main Authority |
-|---|---|---|
-| PKI | Certificates bind identities to public keys | Certificate Authority |
-| Identity-Based Authentication | Identity is used as the basis for public keys | Trusted Authority |
-| Group Signatures | Verify group membership while preserving signer anonymity | Group Manager |
+The SSL section describes the **traditional RSA-based handshake model** commonly used to teach the older SSL approach. SSL 2.0 is obsolete and insecure. Modern TLS versions use updated handshake and key-establishment mechanisms; do not treat the simplified legacy flow as a recommendation for deploying secure systems.
 
-## 🎯 Learning Objectives
+## How to use
 
-Through this repository, I aim to understand:
+1. Start with the security and privacy requirements.
+2. Study PKI and certificate validation.
+3. Follow the communication flow diagrams.
+4. Compare PKI, Identity-Based Authentication, and Group Signatures.
+5. Review the trade-offs and key takeaways at the end of each document.
 
-- How authentication works in secure communication.
-- How digital certificates establish trust between entities.
-- How PKI supports identity verification and digital signatures.
-- How privacy can be preserved while maintaining accountability.
-- The differences between PKI, Identity-Based Authentication, and Group Signatures.
-- The security advantages and limitations of different authentication schemes.
+## Scope
 
-## ⚠️ Note
+This repository is for educational purposes. It is a study reference, not a deployment guide or a substitute for current cryptographic standards and implementation documentation.
 
-These materials are intended for educational purposes and cybersecurity learning.
+## Author
 
-The SSL section describes a traditional RSA-based handshake for academic understanding. SSL 2.0 is obsolete and insecure; modern systems should use currently supported TLS versions and configurations.
-
-## 👨‍💻 Author
-
-**Omar Fouad**
-
-Cybersecurity Student | Network Security | Cryptography | Information Security
-
----
-
-⭐ If you find these notes useful, feel free to explore the repository and share feedback.
+**Cybersecurity Student**  
+Topics: Network Security · Authentication · Cryptography · Privacy
